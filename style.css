@@ -1,0 +1,239 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #E6ECE3, #F3F5F0, #DFE6DC);
+    --surface: #FFFFFF;
+    --text-primary: #2B332F;
+    --text-muted: #728078;
+    --accent-light: #DFEAD9;
+    --accent-medium: #A2B59B;
+    --accent-dark: #586E50;
+    --input-bg: #FCFDFB;
+    --border-color: #DEE4DC;
+    --radius-outer: 32px;
+    --radius-inner: 14px;
+    --shadow-blur: 0 25px 50px rgba(88, 110, 80, 0.08);
+    --shadow-clay: 0 8px 20px rgba(88, 110, 80, 0.04), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    letter-spacing: -0.015em;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+main {
+    width: 100%;
+    max-width: 500px;
+}
+
+.app-card {
+    background: var(--surface);
+    padding: 45px 40px;
+    border-radius: var(--radius-outer);
+    box-shadow: var(--shadow-blur), var(--shadow-clay);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.app-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.app-header h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+    margin-bottom: 6px;
+    letter-spacing: -0.025em;
+}
+
+.app-header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-section {
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-inner);
+    padding: 20px 22px 22px 22px;
+    background-color: rgba(252, 253, 251, 0.4);
+}
+
+legend {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 10px;
+    background-color: var(--surface);
+    border-radius: 4px;
+}
+
+.input-row {
+    display: flex;
+    gap: 16px;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius-inner);
+    border: 1.5px solid var(--border-color);
+    background-color: var(--input-bg);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent-medium);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 4px rgba(162, 181, 155, 0.18);
+}
+
+input::placeholder {
+    color: #BAC4BD;
+}
+
+.form-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+button {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: var(--radius-inner);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#submitBtn {
+    background-color: var(--accent-light);
+    color: var(--accent-dark);
+}
+
+#submitBtn:hover {
+    background-color: var(--accent-dark);
+    color: var(--surface);
+}
+
+#resetBtn {
+    background-color: #F0F2EE;
+    color: #8A968F;
+    border: 1.5px solid var(--border-color);
+}
+
+#resetBtn:hover {
+    background-color: #E2E6E1;
+    color: #4A5450;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.counter-badge {
+    margin-top: 25px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+    background: var(--input-bg);
+    padding: 8px 18px;
+    border-radius: 50px;
+    display: inline-block;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1.5px solid var(--border-color);
+}
+
+#transactionCount {
+    color: var(--accent-dark);
+}
+
+#resultCard {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: var(--radius-inner);
+    background-color: #FAFBF8;
+    border: 2px dashed var(--accent-medium);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.9rem;
+    color: #333D39;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.app-footer {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.app-footer p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .app-card {
+        padding: 30px 20px;
+    }
+    .input-row {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .form-section {
+        padding: 16px;
+    }
+}

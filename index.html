@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Billing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div class="app-card">
+            <header class="app-header">
+                <h1>Water Billing Statement</h1>
+                <p>De La Salle University - Dasmariñas</p>
+            </header>
+            
+            <form id="billingForm">
+                <fieldset class="form-section">
+                    <legend>Customer Information</legend>
+                    <div class="input-group">
+                        <label for="customerName">Customer Name</label>
+                        <input type="text" id="customerName" required placeholder="Ex: Jeanric Kiel Galino">
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                    <legend>Consumption Details</legend>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="consumption">Usage (cubic.m)</label>
+                            <input type="number" id="consumption" min="0" step="any" required placeholder="0.00">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="customerType">Customer Type</label>
+                            <select id="customerType" required>
+                                <option value="" disabled selected>Select type</option>
+                                <option value="Regular">Regular</option>
+                                <option value="Senior Citizen">Senior Citizen</option>
+                                <option value="Solo Parent">Solo Parent</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+                
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn">Generate Bill</button>
+                    <button type="reset" id="resetBtn">Reset Transaction</button>
+                </div>
+            </form>
+            
+            <div class="counter-badge">
+                Transactions Processed: <span id="transactionCount">0</span>
+            </div>
+            
+            <pre id="resultCard" class="hidden"></pre>
+        </div>
+    </main>
+    
+    <footer class="app-footer">
+        <p>CICS &middot; Information Technology Department</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
